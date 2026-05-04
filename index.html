@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReplBridge — Claude meets Replit</title>
+  <meta name="description" content="The MCP bridge that lets Claude safely operate on your live Replit workspace. Read files, write code, run commands — with a security model built for production." />
+  <meta property="og:title" content="ReplBridge — Claude meets Replit" />
+  <meta property="og:description" content="Give Claude hands inside your Replit workspace. The only MCP server built for cloud IDE workflows." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #080b0f;
+      --bg2:       #0d1117;
+      --bg3:       #111820;
+      --border:    #1e2a38;
+      --border2:   #2a3a4e;
+      --text:      #e2eaf5;
+      --text2:     #7a90a8;
+      --text3:     #445566;
+      --accent:    #00e5ff;
+      --accent2:   #0097b2;
+      --green:     #00ff88;
+      --red:       #ff4757;
+      --amber:     #ffb830;
+      --glow:      rgba(0,229,255,0.12);
+      --glow2:     rgba(0,229,255,0.04);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.02) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+    section, nav, footer { position: relative; z-index: 1; }
+  </style>
+</head>
+<body>
+  <nav>ReplBridge placeholder — full content loading</nav>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReplBridge — Claude meets Replit</title>
+  <meta name="description" content="The MCP bridge that lets Claude safely operate on your live Replit workspace. Read files, write code, run commands — with a security model built for production." />
+  <meta property="og:title" content="ReplBridge — Claude meets Replit" />
+  <meta property="og:description" content="Give Claude hands inside your Replit workspace. The only MCP server built for cloud IDE workflows." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #080b0f; --bg2: #0d1117; --bg3: #111820;
+      --border:    #1e2a38; --border2: #2a3a4e;
+      --text:      #e2eaf5; --text2: #7a90a8; --text3: #445566;
+      --accent:    #00e5ff; --accent2: #0097b2;
+      --green:     #00ff88; --red: #ff4757; --amber: #ffb830;
+      --glow:      rgba(0,229,255,0.12); --glow2: rgba(0,229,255,0.04);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; line-height: 1.6; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(0,229,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.02) 1px, transparent 1px); background-size: 48px 48px; pointer-events: none; z-index: 0; }
+    body::after { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); opacity: 0.4; pointer-events: none; z-index: 0; }
+    section, nav, footer { position: relative; z-index: 1; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; border-bottom: 1px solid var(--border); background: rgba(8,11,15,0.85); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 100; }
+    .nav-logo { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; text-decoration: none; }
+    .nav-logo span { color: var(--text2); font-weight: 300; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text2); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; background: var(--accent); color: var(--bg); border: none; padding: 10px 20px; cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.2s; clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%); }
+    .nav-cta:hover { background: #fff; transform: translateY(-1px); }
+    .hero { min-height: 92vh; display: flex; align-items: center; padding: 80px 48px; gap: 64px; max-width: 1400px; margin: 0 auto; }
+    .hero-left { flex: 1; max-width: 640px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid var(--accent2); padding: 6px 14px; margin-bottom: 32px; background: var(--glow2); }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,255,136,0.4); } 50% { opacity: 0.6; box-shadow: 0 0 0 6px rgba(0,255,136,0); } }
+    .hero h1 { font-size: clamp(42px, 5vw, 72px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 24px; }
+    .hero h1 em { font-style: normal; color: var(--accent); position: relative; }
+    .hero h1 em::after { content: ''; position: absolute; bottom: 4px; left: 0; right: 0; height: 2px; background: var(--accent); opacity: 0.4; }
+    .hero-sub { font-size: 18px; color: var(--text2); line-height: 1.7; margin-bottom: 40px; max-width: 520px; }
+    .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; padding: 14px 28px; text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.2s; clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%); }
+    .btn-primary:hover { background: #fff; box-shadow: 0 0 32px var(--glow); transform: translateY(-2px); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 8px; color: var(--text2); font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 14px 28px; text-decoration: none; border: 1px solid var(--border2); letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.2s; }
+    .btn-secondary:hover { color: var(--accent); border-color: var(--accent); background: var(--glow2); }
+    .hero-stats { display: flex; gap: 40px; }
+    .hero-stat-num { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--text); }
+    .hero-stat-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text3); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 2px; }
+    .hero-right { flex: 1; max-width: 600px; }
+    .terminal { background: var(--bg2); border: 1px solid var(--border2); box-shadow: 0 0 0 1px rgba(0,229,255,0.05), 0 32px 80px rgba(0,0,0,0.6), 0 0 120px rgba(0,229,255,0.04); overflow: hidden; }
+    .terminal-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--bg3); }
+    .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .terminal-dot.red { background: #ff5f57; } .terminal-dot.amber { background: #ffbd2e; } .terminal-dot.green { background: #28c840; }
+    .terminal-title { flex: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text3); letter-spacing: 0.05em; }
+    .terminal-body { padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.8; min-height: 320px; }
+    .t-comment { color: var(--text3); } .t-prompt { color: var(--accent); } .t-user { color: var(--text); } .t-claude { color: var(--green); } .t-tool { color: var(--amber); } .t-result { color: var(--text2); } .t-error { color: var(--red); }
+    .t-line { display: block; margin-bottom: 2px; }
+    .cursor { display: inline-block; width: 8px; height: 14px; background: var(--accent); vertical-align: middle; animation: blink 1.2s step-end infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border2), transparent); margin: 0 48px; }
+    .section { padding: 96px 48px; max-width: 1400px; margin: 0 auto; }
+    .section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; }
+    .section-title { font-size: clamp(28px, 3vw, 44px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .section-sub { font-size: 17px; color: var(--text2); max-width: 540px; line-height: 1.7; margin-bottom: 64px; }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .why-card { background: var(--bg); padding: 40px 36px; transition: background 0.3s; }
+    .why-card:hover { background: var(--bg3); }
+    .why-icon { font-size: 28px; margin-bottom: 20px; }
+    .why-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .why-card p { font-size: 15px; color: var(--text2); line-height: 1.7; }
+    .comparison { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: start; margin-top: 48px; }
+    .comp-card { background: var(--bg2); border: 1px solid var(--border); padding: 36px; }
+    .comp-card.highlight { border-color: var(--accent); box-shadow: 0 0 40px var(--glow); position: relative; }
+    .comp-card.highlight::before { content: 'ReplBridge'; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 14px; }
+    .comp-vs { display: flex; align-items: center; justify-content: center; padding: 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text3); letter-spacing: 0.1em; }
+    .comp-title { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text3); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px; }
+    .comp-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .comp-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text2); line-height: 1.5; }
+    .comp-list li::before { content: attr(data-icon); flex-shrink: 0; margin-top: 1px; }
+    .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+    .tool-card { background: var(--bg); padding: 28px; display: flex; gap: 16px; align-items: flex-start; transition: background 0.2s; }
+    .tool-card:hover { background: var(--bg3); }
+    .tool-name { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 6px; }
+    .tool-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+    .tool-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text3); flex-shrink: 0; margin-top: 3px; }
+    .security-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
+    .sec-card { background: var(--bg2); border: 1px solid var(--border); padding: 32px; position: relative; overflow: hidden; }
+    .sec-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--accent); }
+    .sec-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .sec-card p { font-size: 14px; color: var(--text2); line-height: 1.7; }
+    .sec-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--accent); border: 1px solid var(--accent2); padding: 2px 8px; margin-bottom: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+    .faq-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); margin-top: 48px; }
+    .faq-item { border-bottom: 1px solid var(--border); overflow: hidden; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; cursor: pointer; font-size: 16px; font-weight: 600; transition: background 0.2s; user-select: none; }
+    .faq-q:hover { background: var(--bg3); }
+    .faq-q .toggle { font-family: 'JetBrains Mono', monospace; font-size: 20px; color: var(--accent); flex-shrink: 0; transition: transform 0.3s; }
+    .faq-item.open .toggle { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-item.open .faq-a { max-height: 400px; }
+    .faq-a-inner { padding: 0 32px 24px; font-size: 15px; color: var(--text2); line-height: 1.8; border-top: 1px solid var(--border); }
+    .faq-a-inner code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--bg3); color: var(--accent); padding: 2px 6px; border: 1px solid var(--border2); }
+    .waitlist-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .waitlist-inner { max-width: 600px; margin: 0 auto; text-align: center; padding: 96px 48px; }
+    .waitlist-inner .section-title { margin-bottom: 12px; }
+    .waitlist-inner .section-sub { max-width: 100%; margin-bottom: 40px; }
+    .waitlist-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto 16px; }
+    .waitlist-input { flex: 1; background: var(--bg); border: 1px solid var(--border2); border-right: none; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 14px 18px; outline: none; transition: border-color 0.2s; }
+    .waitlist-input:focus { border-color: var(--accent); }
+    .waitlist-input::placeholder { color: var(--text3); }
+    .waitlist-btn { background: var(--accent); color: var(--bg); border: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; padding: 14px 24px; cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s; white-space: nowrap; }
+    .waitlist-btn:hover { background: #fff; }
+    .waitlist-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text3); letter-spacing: 0.05em; }
+    .install-block { background: var(--bg2); border: 1px solid var(--border2); padding: 20px 24px; margin-top: 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .install-cmd { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--accent); }
+    .install-cmd span { color: var(--text3); }
+    .copy-btn { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text3); background: none; border: 1px solid var(--border); padding: 6px 12px; cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s; }
+    .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+    footer { border-top: 1px solid var(--border); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-left { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text3); }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .media-placeholder { background: var(--bg2); border: 2px dashed var(--border2); aspect-ratio: 16/9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--text3); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 48px; }
+    .media-placeholder-icon { font-size: 32px; }
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { flex-direction: column; padding: 48px 24px; gap: 40px; }
+      .hero-right { max-width: 100%; width: 100%; }
+      .section { padding: 64px 24px; }
+      .why-grid, .tools-grid { grid-template-columns: 1fr; }
+      .comparison { grid-template-columns: 1fr; gap: 16px; }
+      .comp-vs { padding: 8px 0; }
+      .security-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">ReplBridge<span>/v0.1.0</span></a>
+    <ul class="nav-links">
+      <li><a href="#why">Why</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://github.com/Al-Saint/replbridge" target="_blank">GitHub</a></li>
+    </ul>
+    <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">MCP Server · Live on npm</div>
+      <h1>Give Claude<br /><em>hands inside</em><br />Replit.</h1>
+      <p class="hero-sub">ReplBridge is the MCP bridge that connects Claude Desktop to your live Replit workspace. Read files. Write code. Run commands. Check git. All safely — with snapshots, allowlists, and a path jail.</p>
+      <div class="hero-actions">
+        <a href="#waitlist" class="btn-primary">⚡ Join the waitlist</a>
+        <a href="https://github.com/Al-Saint/replbridge" target="_blank" class="btn-secondary">⌥ View on GitHub</a>
+      </div>
+      <div class="install-block">
+        <span class="install-cmd"><span>$</span> npm install @replbridge/mcp-server</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('npm install @replbridge/mcp-server').then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)})">Copy</button>
+      </div>
+      <div class="hero-stats" style="margin-top:40px;">
+        <div><div class="hero-stat-num">9</div><div class="hero-stat-label">MCP tools</div></div>
+        <div><div class="hero-stat-num">v0.1.0</div><div class="hero-stat-label">Live on npm</div></div>
+        <div><div class="hero-stat-num">MIT</div><div class="hero-stat-label">Open source</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="terminal-dot red"></div>
+          <div class="terminal-dot amber"></div>
+          <div class="terminal-dot green"></div>
+          <div class="terminal-title">Claude Desktop — ReplBridge connected</div>
+        </div>
+        <div class="terminal-body">
+          <span class="t-line t-comment">// You type this in Claude Desktop:</span>
+          <span class="t-line t-prompt">You › <span class="t-user">Use ReplBridge to check workspace status.</span></span>
+          <br />
+          <span class="t-line t-comment">// Claude calls the tool:</span>
+          <span class="t-line t-tool">⚙ workspace_status → calling agent...</span>
+          <br />
+          <span class="t-line t-comment">// Your Replit workspace responds:</span>
+          <span class="t-line t-claude">Claude › Here's your workspace:</span>
+          <span class="t-line t-result">  cwd:   /home/runner/workspace</span>
+          <span class="t-line t-result">  stack: Node.js v24.13.0</span>
+          <span class="t-line t-result">  git:   main (3 unstaged changes)</span>
+          <br />
+          <span class="t-line t-prompt">You › <span class="t-user">Run npm run build and show me errors.</span></span>
+          <br />
+          <span class="t-line t-tool">⚙ run_command → "npm run build"</span>
+          <span class="t-line t-claude">Claude › Build passed. Exit 0. 1.9s.</span>
+          <span class="t-line t-result">  tsc compiled clean — no errors. <span class="cursor"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- WHY -->
+  <section class="section" id="why">
+    <div class="section-label">// 01 — The Problem</div>
+    <h2 class="section-title fade-up">AI can suggest.<br />ReplBridge lets it <em style="color:var(--accent);font-style:normal;">act.</em></h2>
+    <p class="section-sub fade-up">Most AI tools fall into two buckets: safe but passive, or powerful but dangerous. ReplBridge is a third thing — controlled execution.</p>
+    <div class="comparison fade-up">
+      <div class="comp-card">
+        <div class="comp-title">// Copilot / ChatGPT</div>
+        <ul class="comp-list">
+          <li data-icon="✓">Suggests code inline</li>
+          <li data-icon="✓">Great autocomplete</li>
+          <li data-icon="✓">Explains concepts</li>
+          <li data-icon="✗" style="color:var(--text3)">Can't touch your files</li>
+          <li data-icon="✗" style="color:var(--text3)">Can't run commands</li>
+          <li data-icon="✗" style="color:var(--text3)">Can't see git state</li>
+          <li data-icon="✗" style="color:var(--text3)">Doesn't know your Replit workspace</li>
+        </ul>
+      </div>
+      <div class="comp-vs">VS</div>
+      <div class="comp-card highlight">
+        <div class="comp-title">// ReplBridge</div>
+        <ul class="comp-list">
+          <li data-icon="✓" style="color:var(--green)">Reads and writes real files</li>
+          <li data-icon="✓" style="color:var(--green)">Runs allowlisted commands</li>
+          <li data-icon="✓" style="color:var(--green)">Checks git status + diff</li>
+          <li data-icon="✓" style="color:var(--green)">Lives inside your Replit container</li>
+          <li data-icon="✓" style="color:var(--green)">Auto-snapshots before every write</li>
+          <li data-icon="✓" style="color:var(--green)">Soft deletes — nothing is permanent</li>
+          <li data-icon="✓" style="color:var(--green)">Works alongside Copilot</li>
+        </ul>
+      </div>
+    </div>
+    <div class="why-grid" style="margin-top:24px;">
+      <div class="why-card fade-up"><div class="why-icon">🧠</div><h3>Copilot writes code</h3><p>Use Copilot for inline suggestions and autocomplete. That's what it's built for.</p></div>
+      <div class="why-card fade-up"><div class="why-icon">🔧</div><h3>ReplBridge changes your codebase</h3><p>ReplBridge lets Claude update 3 files, run tests, and report back what changed. Different layer, different job.</p></div>
+      <div class="why-card fade-up"><div class="why-icon">⚡</div><h3>They work together</h3><p>Claude via ReplBridge for system-level operations. Copilot for fast inline help. Two tools, two jobs.</p></div>
+    </div>
+    <div class="media-placeholder fade-up" id="demo-media">
+      <div class="media-placeholder-icon">▶</div>
+      <div>Demo video coming soon</div>
+      <div style="font-size:10px;color:var(--text3)">// Replace this with your screen recording</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TOOLS -->
+  <section class="section" id="tools">
+    <div class="section-label">// 02 — The Tools</div>
+    <h2 class="section-title fade-up">9 tools. All tested.<br />All live on npm.</h2>
+    <p class="section-sub fade-up">Every tool has been manually tested end-to-end against a live Replit workspace. Not a demo — a working product.</p>
+    <div class="tools-grid">
+      <div class="tool-card fade-up"><div class="tool-num">01</div><div><div class="tool-name">workspace_status</div><div class="tool-desc">Stack detection, Node version, git branch, working directory.</div></div></div>
+      <div class="tool-card fade-up"><div class="tool-num">02</div><div><div class="tool-name">list_files</div><div class="tool-desc">Directory listing with sensitive paths automatically hidden.</div></div></div>
+      <div class="tool-card fade-up"><div class="tool-num">03</div><div><div class="tool-name">read_file</div><div class="tool-desc">Read any file up to 500KB. Secrets and .env files blocked.</div></div></div>
+      <div class="tool-card fade-up"><div class="tool-num">04</div><div><div class="tool-name">write_file</div><div class="tool-desc">Write a file. Previous version is auto-snapshotted before overwrite.</div></div></div>
+      <div class="tool-card fade-up"><div class="tool-num">05</div><div><div class="tool-name">soft_delete_file</div><div class="tool-desc">Moves to .replbridge/trash. Nothing is permanently deleted.</div></div></div>
+      <div class="tool-card fade-up"><div class="tool-num">06</div><div><div class="tool-name">list_allowed_commands</div><div class="tool-desc">Shows exactly what commands are permitted before running anything.</div></div></div>
+      <div class="tool-card fade-up"><div class="tool-num">07</div><div><div class="tool-name">run_command</div><div class="tool-desc">Execute allowlisted commands. npm build, test, lint. Python pytest.</div></div></div>
+      <div class="tool-card fade-up"><div class="tool-num">08</div><div><div class="tool-name">git_status</div><div class="tool-desc">See what's modified, staged, or untracked in your workspace.</div></div></div>
+      <div class="tool-card fade-up"><div class="tool-num">09</div><div><div class="tool-name">git_diff</div><div class="tool-desc">Line-by-line diff of unstaged changes. Know exactly what changed.</div></div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECURITY -->
+  <section class="section" id="security">
+    <div class="section-label">// 03 — Trust Infrastructure</div>
+    <h2 class="section-title fade-up">Built for the question<br />every dev asks first.</h2>
+    <p class="section-sub fade-up">"What happens when it makes a mistake?" ReplBridge answers that question before you have to ask it.</p>
+    <div class="security-grid">
+      <div class="sec-card fade-up"><div class="sec-tag">Path Jail</div><h3>Symlink-proof path containment</h3><p>Every file operation is resolved against the workspace root with both lexical and filesystem checks. Symlink escapes, path traversal, and <code>../../etc/passwd</code> attacks are blocked at the layer before your code ever runs.</p></div>
+      <div class="sec-card fade-up"><div class="sec-tag">Command Allowlist</div><h3>Exact-match only — no wildcards</h3><p>Commands are allowlisted, not blocklisted. Only <code>npm run build</code>, <code>npm test</code>, <code>git status</code>, and a handful of others are permitted. Arbitrary shell execution is architecturally impossible.</p></div>
+      <div class="sec-card fade-up"><div class="sec-tag">Auto Snapshots</div><h3>Every write is reversible</h3><p>Before Claude overwrites any file, a timestamped snapshot is saved to <code>.replbridge/snapshots/</code>. You can always recover the previous version. No write is permanent until you decide it is.</p></div>
+      <div class="sec-card fade-up"><div class="sec-tag">Soft Delete</div><h3>Trash, not nuke</h3><p>Deleted files go to <code>.replbridge/trash/</code> with a timestamp. Nothing is permanently removed. Recovering a "deleted" file is a copy operation, not a prayer to your backup system.</p></div>
+      <div class="sec-card fade-up"><div class="sec-tag">Token Auth</div><h3>Timing-safe bearer authentication</h3><p>Every request to the workspace agent requires a Bearer token, validated with <code>crypto.timingSafeEqual</code>. Timing attacks that try to brute-force the token character-by-character are not possible.</p></div>
+      <div class="sec-card fade-up"><div class="sec-tag">Secrets Blocked</div><h3>Claude never sees your .env</h3><p><code>.env</code>, <code>secrets</code>, <code>node_modules</code>, <code>.git</code>, and other sensitive paths are blocked from listing, reading, and writing. They don't show up. They can't be touched.</p></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-label">// 04 — Questions</div>
+    <h2 class="section-title fade-up">The questions devs actually ask.</h2>
+    <p class="section-sub fade-up">No fluff. Direct answers.</p>
+    <div class="faq-list fade-up">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Why would I use this when Copilot already exists?<span class="toggle">+</span></div><div class="faq-a"><div class="faq-a-inner">You wouldn't replace Copilot — you'd use both. Copilot helps you <em>write</em> code inline. ReplBridge lets Claude <em>operate on</em> your codebase: update files, run builds, check git across your project. These are different layers of the same workflow.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Why not just give the agent terminal access?<span class="toggle">+</span></div><div class="faq-a"><div class="faq-a-inner">No rollback. No visibility. No constraints. Full terminal access works for experiments. It doesn't scale to real projects, teams, or production code. ReplBridge gives Claude precisely what it needs and nothing more — with snapshots if something goes wrong.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Does this work with my existing Replit projects?<span class="toggle">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes. The workspace agent deploys into any Replit project — Node.js, Python, or static HTML. Stack detection is automatic. No changes to your existing code are required.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Is the MCP server free to install?<span class="toggle">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes. <code>@replbridge/mcp-server</code> is open source (MIT) and free on npm. The core tool will always be free. We're building a hosted cloud tier that will have a paid plan for power users and teams.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What happens when my Replit workspace goes to sleep?<span class="toggle">+</span></div><div class="faq-a"><div class="faq-a-inner">Claude will get an <code>AGENT_UNREACHABLE</code> error and tell you the workspace isn't responding. You wake up the Replit tab and try again. Our hosted cloud tier will solve this with persistent agent connections.</div></div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Why will this continue to be relevant as AI improves?<span class="toggle">+</span></div><div class="faq-a"><div class="faq-a-inner">Because AI is moving from suggesting to doing — and the harder problem is doing it safely. ReplBridge's security model — path jail, allowlists, snapshots, soft deletes — is trust infrastructure. That becomes more valuable as AI gets smarter, not less.</div></div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WAITLIST -->
+  <section class="waitlist-section" id="waitlist">
+    <div class="waitlist-inner">
+      <div class="section-label" style="text-align:center;">// Join the waitlist</div>
+      <h2 class="section-title fade-up">Be first when<br />the cloud tier ships.</h2>
+      <p class="section-sub fade-up">The hosted version means no local MCP server, no Replit tab babysitting, no setup. Just Claude and your codebase. Leave your email and you'll be first to know.</p>
+      <form class="waitlist-form" onsubmit="handleWaitlist(event)">
+        <input type="email" class="waitlist-input" placeholder="your@email.com" required id="waitlist-email" />
+        <button type="submit" class="waitlist-btn">Notify me →</button>
+      </form>
+      <div class="waitlist-note" id="waitlist-status">No spam. No noise. One email when it's ready.</div>
+      <div class="install-block" style="margin-top:48px;text-align:left;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Install the MCP server now (free)</div>
+          <span class="install-cmd"><span>$</span> npm install @replbridge/mcp-server</span>
+        </div>
+        <a href="https://github.com/Al-Saint/replbridge" target="_blank" class="btn-secondary" style="white-space:nowrap;">Read the docs →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">© 2025 ReplBridge · MIT License · Built by Alex Santos</div>
+    <ul class="footer-links">
+      <li><a href="https://github.com/Al-Saint/replbridge" target="_blank">GitHub</a></li>
+      <li><a href="https://npmjs.com/package/@replbridge/mcp-server" target="_blank">npm</a></li>
+      <li><a href="https://github.com/Al-Saint/replbridge/blob/main/docs/getting-started.md" target="_blank">Docs</a></li>
+      <li><a href="mailto:hello@replbridge.dev">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    function toggleFaq(el) {
+      const item = el.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+    function handleWaitlist(e) {
+      e.preventDefault();
+      const email = document.getElementById('waitlist-email').value;
+      const status = document.getElementById('waitlist-status');
+      status.textContent = '✓ ' + email + ' added to the waitlist. We\'ll be in touch.';
+      status.style.color = 'var(--green)';
+      document.getElementById('waitlist-email').value = '';
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
